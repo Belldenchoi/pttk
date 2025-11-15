@@ -38,14 +38,14 @@ public class SupplierController extends HttpServlet {
 	                request.setAttribute("keyword", keyword);
 
 	                // forward về importGoods.jsp để hiển thị bảng
-	                request.getRequestDispatcher("/view/SelectSupplierView.jsp").forward(request, response);
+	                request.getRequestDispatcher("/view/managementStaff/SelectSupplierView.jsp").forward(request, response);
 	            } else {
 	                response.sendRedirect(request.getContextPath() + "/view/SelectSupplierView.jsp");
 	            }
 	        } catch (Exception e) {
 	            e.printStackTrace();
 	            request.setAttribute("errorMessage", "Có lỗi xảy ra khi tìm kiếm nhà cung cấp!");
-	            request.getRequestDispatcher("/view/SelectSupplierView.jsp").forward(request, response);
+	            request.getRequestDispatcher("/view/managementStaff/SelectSupplierView.jsp").forward(request, response);
 	        }
 	}
 
@@ -77,7 +77,7 @@ public class SupplierController extends HttpServlet {
 
 	                ArrayList<Supplier> list = supplierDAO.SearchSupplierByName("");
 	                request.setAttribute("suppliers", list);
-	                request.getRequestDispatcher("/view/SelectSupplierView.jsp").forward(request, response);
+	                request.getRequestDispatcher("/view/managementStaff/SelectSupplierView.jsp").forward(request, response);
 	            }
 
 	            else if ("/selectSupplier".equals(action)) {
@@ -90,13 +90,13 @@ public class SupplierController extends HttpServlet {
 	                Supplier supplier = supplierDAO.getSupplierById(Integer.parseInt(supplierId));
 	                session.setAttribute("supplier", supplier);
 	                // sau khi lưu session → chuyển sang trang chọn hàng
-	                response.sendRedirect(request.getContextPath() + "/view/SelectGoodsView.jsp");
+	                response.sendRedirect(request.getContextPath() + "/view/managementStaff/SelectGoodsView.jsp");
 	            }
 
 	        } catch (Exception e) {
 	            e.printStackTrace();
 	            request.setAttribute("errorMessage", "Có lỗi xảy ra khi xử lý nhà cung cấp!");
-	            request.getRequestDispatcher("/view/SelectSupplierView.jsp").forward(request, response);
+	            request.getRequestDispatcher("/view/managementStaff/SelectSupplierView.jsp").forward(request, response);
 	        }
 	}
 

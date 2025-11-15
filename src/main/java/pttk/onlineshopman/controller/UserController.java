@@ -56,13 +56,13 @@ public class UserController extends HttpServlet {
 		String action = request.getServletPath();
 		
         if ("/register".equals(action) || "/".equals(action)) {
-            request.getRequestDispatcher("/view/registerView.jsp").forward(request, response);
+            request.getRequestDispatcher("/view/Customer/registerView.jsp").forward(request, response);
         } 
         else if ("/importGoods".equals(action)) {
-            request.getRequestDispatcher("/view/SelectSupplierView.jsp").forward(request, response);
+            request.getRequestDispatcher("/view/managementStaff/SelectSupplierView.jsp").forward(request, response);
         }
         else {
-            request.getRequestDispatcher("/view/LoginView.jsp").forward(request, response);
+            request.getRequestDispatcher("/view/User/LoginView.jsp").forward(request, response);
         }
 	}
 	 private void authenticate(HttpServletRequest request, HttpServletResponse response) throws Exception {
@@ -73,14 +73,14 @@ public class UserController extends HttpServlet {
 			 if(user.getPosition().equals("Manager")) {
 				 HttpSession session = request.getSession();
 		         session.setAttribute("account", user);
-		         response.sendRedirect(request.getContextPath() + "/view/managementStaffHomeView.jsp");
+		         response.sendRedirect(request.getContextPath() + "/view/managementStaff/managementStaffHomeView.jsp");
 			 }
 			 else {
 				 
 			 }
 		 } else {
 			 request.setAttribute("message", "Username hoặc password sai!");
-			 RequestDispatcher dispatcher = request.getRequestDispatcher("/view/LoginView.jsp");
+			 RequestDispatcher dispatcher = request.getRequestDispatcher("/view/User/LoginView.jsp");
 			 dispatcher.forward(request, response);
 		}
 	 }
@@ -111,11 +111,11 @@ public class UserController extends HttpServlet {
 		            request.setAttribute("errorMessage", "Tên tài khoản đã tồn tại hoặc có lỗi xảy ra. Vui lòng thử lại!");
 
 				}
-			    request.getRequestDispatcher("/view/registerView.jsp").forward(request, response);
+			    request.getRequestDispatcher("/view/Customer/registerView.jsp").forward(request, response);
 			}catch(Exception e) {
 				e.printStackTrace();
 				request.setAttribute("errorMessage", "Đã có lỗi xảy ra khi đăng ký. Vui lòng thử lại!");
-			    request.getRequestDispatcher("/view/registerView.jsp").forward(request, response);
+			    request.getRequestDispatcher("/view/Customer/registerView.jsp").forward(request, response);
 			}
 		}
 }

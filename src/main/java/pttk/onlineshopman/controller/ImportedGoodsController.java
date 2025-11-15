@@ -95,13 +95,13 @@ public class ImportedGoodsController extends HttpServlet {
         	request.setAttribute("keyword", keyword);
             request.setAttribute("goods", list);
             request.setAttribute("supplier", supplier);
-            request.getRequestDispatcher("/view/SelectGoodsView.jsp").forward(request, response);
+            request.getRequestDispatcher("/view/managementStaff/SelectGoodsView.jsp").forward(request, response);
         	
 
         } catch (Exception e) {
             e.printStackTrace();
             request.setAttribute("errorMessage", "Có lỗi xảy ra khi thêm hàng vào danh sách nhập!");
-            request.getRequestDispatcher("/view/SelectGoodsView.jsp").forward(request, response);
+            request.getRequestDispatcher("/view/managementStaff/SelectGoodsView.jsp").forward(request, response);
         }
     }
 

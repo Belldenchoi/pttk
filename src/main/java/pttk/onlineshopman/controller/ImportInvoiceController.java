@@ -40,7 +40,7 @@ public class ImportInvoiceController extends HttpServlet {
             if ("/importInvoice".equals(action)) {
                 if (importList == null || importList.isEmpty()) {
                     request.setAttribute("errorMessage", "No goods to import!");
-                    request.getRequestDispatcher("/view/SelectGoodsView.jsp").forward(request, response);
+                    request.getRequestDispatcher("/view/managementStaff/SelectGoodsView.jsp").forward(request, response);
                     return;
                 }
 
@@ -58,7 +58,7 @@ public class ImportInvoiceController extends HttpServlet {
                 request.setAttribute("totalPrice", totalPrice);
                 request.setAttribute("totalQuantity", totalQuantity);
 
-                request.getRequestDispatcher("/view/PrintoutImportedInvoice.jsp").forward(request, response);
+                request.getRequestDispatcher("/view/managementStaff/PrintoutImportedInvoice.jsp").forward(request, response);
             }
 
             else if ("/saveInvoice".equals(action)) {
@@ -97,17 +97,17 @@ public class ImportInvoiceController extends HttpServlet {
                     session.removeAttribute("importList");
 
                     request.setAttribute("message", "Invoice saved successfully!");
-                    request.getRequestDispatcher("/view/PrintoutImportedInvoice.jsp").forward(request, response);
+                    request.getRequestDispatcher("/view/managementStaff/PrintoutImportedInvoice.jsp").forward(request, response);
                 } else {
                     request.setAttribute("errorMessage", "Error saving invoice!");
-                    request.getRequestDispatcher("/view/PrintoutImportedInvoice.jsp").forward(request, response);
+                    request.getRequestDispatcher("/view/managementStaff/PrintoutImportedInvoice.jsp").forward(request, response);
                 }
             }
 
         } catch (Exception e) {
             e.printStackTrace();
             request.setAttribute("errorMessage", "Unexpected error: " + e.getMessage());
-            request.getRequestDispatcher("/view/SelectGoodsView.jsp").forward(request, response);
+            request.getRequestDispatcher("/view/managementStaff/SelectGoodsView.jsp").forward(request, response);
         }
     }
 }

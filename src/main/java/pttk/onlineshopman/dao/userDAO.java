@@ -39,7 +39,7 @@ public class userDAO extends DAO {
             ps.setString(4, user.getDateOfBirth());
             ps.setString(5, user.getPhone());
             ps.setString(6, user.getGender());
-            ps.setString(7, user.getEmail());
+            ps.setString(7, user.getEmail());	
             ps.executeUpdate();
         }catch(Exception e){
             e.printStackTrace();

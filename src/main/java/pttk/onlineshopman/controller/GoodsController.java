@@ -41,14 +41,14 @@ public class GoodsController extends HttpServlet {
 	                request.setAttribute("keyword", keyword);
 
 	                // forward về importGoods.jsp để hiển thị bảng
-	                request.getRequestDispatcher("/view/SelectGoodsView.jsp").forward(request, response);
+	                request.getRequestDispatcher("/view/managementStaff/SelectGoodsView.jsp").forward(request, response);
 	            } else {
-	                response.sendRedirect(request.getContextPath() + "/view/SelectGoodsView.jsp");
+	                response.sendRedirect(request.getContextPath() + "/view/managementStaff/SelectGoodsView.jsp");
 	            }
 	        } catch (Exception e) {
 	            e.printStackTrace();
 	            request.setAttribute("errorMessage", "Có lỗi xảy ra khi tìm kiếm nhà cung cấp!");
-	            request.getRequestDispatcher("/view/SelectGoodsView.jsp").forward(request, response);
+	            request.getRequestDispatcher("/view/managementStaff/SelectGoodsView.jsp").forward(request, response);
 	        }
 	}
 
@@ -79,12 +79,12 @@ public class GoodsController extends HttpServlet {
 
                 ArrayList<Goods> list = GoodsDAO.SearchGoodsByName("");
                 request.setAttribute("goods", list);
-                request.getRequestDispatcher("/view/SelectGoodsView.jsp").forward(request, response);
+                request.getRequestDispatcher("/view/managementStaff/SelectGoodsView.jsp").forward(request, response);
             }
         } catch (Exception e) {
             e.printStackTrace();
             request.setAttribute("errorMessage", "Có lỗi xảy ra khi thêm đồ!");
-            request.getRequestDispatcher("/view/SelectGoods.jsp").forward(request, response);
+            request.getRequestDispatcher("/view/managementStaff/SelectGoods.jsp").forward(request, response);
         }
 	}
 

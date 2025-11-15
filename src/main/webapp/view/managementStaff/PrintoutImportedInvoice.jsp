@@ -199,7 +199,7 @@ h2 {
     </table>
 
     <div class="action-buttons">
-        <a href="<%=request.getContextPath()%>/view/SelectGoods.jsp" class="btn-cancel">
+        <a href="<%=request.getContextPath()%>/view/managementStaff/SelectGoodsView.jsp" class="btn-cancel">
             <i class="fa-solid fa-arrow-left"></i> Cancel
         </a>
 
